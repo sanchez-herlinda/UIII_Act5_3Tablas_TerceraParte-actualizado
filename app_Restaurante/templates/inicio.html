@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Inicio | Restaurante{% endblock %}
+
+{% block content %}
+<div class="text-center mt-4">
+  <h1 class="fw-bold text-success">🍽️ Bienvenido al Sistema del Restaurante</h1>
+  <p class="lead text-muted">Gestión de platillos, clientes y pedidos</p>
+</div>
+
+<div class="row mt-5 text-center justify-content-center">
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h4>🍲 Platillos</h4>
+        <p class="display-6 fw-bold text-success">{{ total_platillos }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h4>👥 Clientes</h4>
+        <p class="display-6 fw-bold text-primary">{{ total_clientes }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h4>🧾 Pedidos</h4>
+        <p class="display-6 fw-bold text-warning">{{ total_pedidos }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-5">
+
+<div class="container">
+  <div class="row">
+    <!-- Últimos platillos -->
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">🍛 Últimos Platillos</h5>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for p in platillos %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ p.nombre }}
+            <span class="text-muted">${{ p.precio }}</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-center text-muted">No hay platillos registrados.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Últimos clientes -->
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">👤 Últimos Clientes</h5>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for c in clientes %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ c.nombre }}
+            <span class="text-muted small">{{ c.correo }}</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-center text-muted">No hay clientes registrados.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Últimos pedidos -->
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-warning text-dark">
+          <h5 class="mb-0">🧾 Últimos Pedidos</h5>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for ped in pedidos %}
+          <li class="list-group-item">
+            <strong>{{ ped.idcliente.nombre }}</strong> pidió <em>{{ ped.idplatillo.nombre }}</em>
+            <span class="text-muted float-end">{{ ped.get_estado_display }}</span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-center text-muted">No hay pedidos registrados.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Imagen decorativa -->
+<div class="text-center mt-5 mb-5">
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/51/77/a2/intro-restaurant-plaza.jpg?w=900&h=500&s=1" 
+       alt="Restaurante" 
+       class="img-fluid rounded shadow-sm">
+</div>
+{% endblock %}

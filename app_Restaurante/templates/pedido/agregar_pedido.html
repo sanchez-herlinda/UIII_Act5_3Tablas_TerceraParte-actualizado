@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Pedido{% endblock %}
+{% block content %}
+<h2 class="mb-4">➕ Agregar Pedido</h2>
+
+<form method="POST" class="card p-4 shadow-sm border-0">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label class="form-label">Cliente</label>
+    <select name="cliente" class="form-select" required>
+      <option value="" selected disabled>-- Selecciona un cliente --</option>
+      {% for c in clientes %}
+        <option value="{{ c.id }}">{{ c.nombre }} {{ c.apellido }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Platillo</label>
+    <select name="platillo" class="form-select" required>
+      <option value="" selected disabled>-- Selecciona un platillo --</option>
+      {% for p in platillos %}
+        <option value="{{ p.id }}">{{ p.nombre }} — ${{ p.precio }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Cantidad</label>
+      <input type="number" name="cantidad" class="form-control" value="1" min="1" required>
+    </div>
+
+    <div class="col-md-8 mb-3">
+      <label class="form-label">Estado</label>
+      <input type="text" name="estado" class="form-control" value="Pendiente">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Notas</label>
+    <textarea name="notas" class="form-control"></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Guardar Pedido</button>
+  <a href="{% url 'ver_pedidos' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
